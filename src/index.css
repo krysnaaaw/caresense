@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F2FBFC;
+  color: #123047;
+  font-feature-settings: 'ss01' on;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 88% 7%, rgb(192 132 252 / 0.24), transparent 24rem),
+    radial-gradient(circle at 7% 35%, rgb(45 212 191 / 0.2), transparent 23rem),
+    radial-gradient(circle at 74% 65%, rgb(56 189 248 / 0.14), transparent 26rem),
+    linear-gradient(180deg, #fbffff 0%, #f2fbfc 45%, #f7f4ff 100%);
+}
+
+.genz-grid {
+  background-image: linear-gradient(rgb(8 126 139 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(8 126 139 / 0.07) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.sticker {
+  border: 1.5px solid rgb(18 48 71 / 0.14);
+  box-shadow: 4px 4px 0 rgb(18 48 71 / 0.13);
+}
+
+.ocean-panel {
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgb(94 234 212 / 0.25), transparent 34%),
+    radial-gradient(ellipse at 90% 100%, rgb(56 189 248 / 0.22), transparent 38%),
+    linear-gradient(135deg, #075569 0%, #087e8b 40%, #7c3aed 125%);
+}
+
+.wave-edge {
+  position: relative;
+  overflow: hidden;
+}
+
+.wave-edge::after {
+  content: '';
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: -28px;
+  height: 62px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: #f2fbfc;
+}
+
+::selection {
+  background-color: #5EEAD4;
+  color: #123047;
+}
+
+/* visible keyboard focus, kept consistent across interactive elements */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #087E8B;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
